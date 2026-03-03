@@ -1,0 +1,679 @@
+/* ===== 全局重置与基础样式 ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* 古风配色系统 */
+  --bg-primary: #1a1510;
+  --bg-secondary: #2a2318;
+  --bg-panel: rgba(30, 25, 18, 0.92);
+  --text-primary: #e8d5b0;
+  --text-secondary: #b8a47c;
+  --text-dim: #8a7a5c;
+  --border-gold: #c4a35a;
+  --border-dark: #4a3f2f;
+  --accent-gold: #d4a84b;
+  --accent-red: #c44b4b;
+
+  /* 势力颜色 */
+  --faction-wei: #4a90d9;
+  --faction-shu: #e85d5d;
+  --faction-wu: #5cb85c;
+  --faction-han: #d4a84b;
+  --faction-neutral: #6c6c6c;
+
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== 应用布局 ===== */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  background: linear-gradient(180deg, #2e261c 0%, var(--bg-secondary) 100%);
+  border-bottom: 1px solid var(--border-gold);
+  box-shadow: 0 2px 12px rgba(196, 163, 90, 0.15);
+  z-index: 10;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Header 金色底部辉光线 */
+.app-header::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(212, 168, 75, 0.6) 30%,
+    rgba(212, 168, 75, 0.8) 50%,
+    rgba(212, 168, 75, 0.6) 70%,
+    transparent
+  );
+  filter: blur(1px);
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px rgba(212, 168, 75, 0.3);
+}
+
+/* Header 两侧装饰符 */
+.app-header h1::before {
+  content: '◆';
+  margin-right: 10px;
+  font-size: 0.6rem;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+.app-header h1::after {
+  content: '◆';
+  margin-left: 10px;
+  font-size: 0.6rem;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+.year-display {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  letter-spacing: 2px;
+}
+
+.app-main {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-container {
+  width: 100%;
+  height: 100%;
+}
+
+.app-footer {
+  padding: 12px 24px;
+  background: linear-gradient(0deg, #2e261c 0%, var(--bg-secondary) 100%);
+  border-top: 1px solid var(--border-dark);
+  z-index: 10;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Footer 金色顶部辉光线 */
+.app-footer::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 15%;
+  right: 15%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(196, 163, 90, 0.4) 30%,
+    rgba(196, 163, 90, 0.6) 50%,
+    rgba(196, 163, 90, 0.4) 70%,
+    transparent
+  );
+  filter: blur(1px);
+}
+
+/* ===== 地图容器纸张纹理叠加 ===== */
+.app-main::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(196, 163, 90, 0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(196, 163, 90, 0.02) 0%, transparent 50%);
+  mix-blend-mode: screen;
+}
+
+/* 地图四角暗角 (vignette) 效果 */
+.app-main::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 50%,
+    rgba(10, 8, 5, 0.4) 100%
+  );
+}
+
+/* ===== 时间轴组件 ===== */
+.timeline-container {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+/* 播放按钮 */
+.timeline-play-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border-gold);
+  border-radius: 50%;
+  background: rgba(196, 163, 90, 0.1);
+  color: var(--accent-gold);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.timeline-play-btn:hover {
+  background: rgba(196, 163, 90, 0.25);
+  box-shadow: 0 0 12px rgba(212, 168, 75, 0.3);
+  transform: scale(1.05);
+}
+
+.timeline-play-btn:active {
+  transform: scale(0.95);
+}
+
+/* 年份显示 */
+.timeline-year-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.timeline-year-number {
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.timeline-milestone {
+  font-size: 0.7rem;
+  color: var(--accent-red);
+  letter-spacing: 1px;
+  margin-top: 1px;
+  opacity: 0.9;
+  animation: milestone-flash 0.5s ease-out;
+}
+
+@keyframes milestone-flash {
+  0% { opacity: 0; transform: translateY(4px); }
+  100% { opacity: 0.9; transform: translateY(0); }
+}
+
+/* 滑块轨道包装 */
+.timeline-track-wrapper {
+  flex: 1;
+  position: relative;
+  height: 40px;
+  display: flex;
+  align-items: center;
+}
+
+/* 刻度标记 */
+.timeline-ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.timeline-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.tick-mark {
+  width: 1px;
+  height: 10px;
+  background: var(--text-dim);
+  opacity: 0.5;
+  transition: opacity 0.2s;
+}
+
+.timeline-tick.active .tick-mark {
+  background: var(--accent-gold);
+  opacity: 1;
+  height: 14px;
+  width: 2px;
+  box-shadow: 0 0 4px rgba(212, 168, 75, 0.5);
+}
+
+.tick-label {
+  font-size: 0.55rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+  opacity: 0.6;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.timeline-tick:hover .tick-label,
+.timeline-tick.active .tick-label {
+  color: var(--accent-gold);
+  opacity: 1;
+}
+
+/* 进度条 */
+.timeline-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--border-dark);
+  border-radius: 2px;
+  overflow: hidden;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.timeline-progress {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), #e8c86a);
+  border-radius: 2px;
+  transition: width 0.15s ease-out;
+  box-shadow: 0 0 6px rgba(212, 168, 75, 0.4);
+}
+
+/* 透明 range input 叠加 */
+.timeline-range-input {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 24px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  z-index: 3;
+  margin: 0;
+}
+
+.timeline-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid var(--bg-primary);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(212, 168, 75, 0.6);
+  transition: transform 0.15s ease;
+}
+
+.timeline-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 14px rgba(212, 168, 75, 0.8);
+}
+
+.timeline-range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  border: 2px solid var(--bg-primary);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(212, 168, 75, 0.6);
+}
+
+.timeline-range-input::-moz-range-track {
+  background: transparent;
+  border: none;
+}
+
+/* ===== 加载与错误状态 ===== */
+.loading-overlay,
+.error-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 16px;
+}
+
+.loading-overlay p,
+.error-overlay p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  letter-spacing: 2px;
+}
+
+.error-detail {
+  font-size: 0.85rem !important;
+  color: var(--accent-red) !important;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-dark);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== 悬浮提示 ===== */
+.hover-tooltip {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-gold);
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 20;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.tooltip-name {
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.tooltip-faction {
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  padding: 2px 8px;
+  background: rgba(196, 163, 90, 0.15);
+  border-radius: 4px;
+}
+
+/* ===== MapLibre 覆盖 ===== */
+.maplibregl-ctrl-attrib {
+  display: none !important;
+}
+
+.maplibregl-ctrl-group {
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-dark) !important;
+  border-radius: 4px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: transparent !important;
+  border-bottom-color: var(--border-dark) !important;
+}
+
+.maplibregl-ctrl-group button + button {
+  border-top: 1px solid var(--border-dark) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(196, 163, 90, 0.15) !important;
+}
+
+.maplibregl-ctrl-icon {
+  filter: invert(0.8) sepia(0.3) hue-rotate(10deg) !important;
+}
+
+/* ===== Tooltip 颜色圆点 ===== */
+.tooltip-color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== 势力图例面板 ===== */
+.legend-panel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 160px;
+  max-height: 50vh;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-dark);
+  border-radius: 6px;
+  z-index: 15;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.legend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.legend-title {
+  font-size: 0.8rem;
+  color: var(--accent-gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.legend-year {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+}
+
+.legend-list {
+  padding: 6px 0;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* 自定义滚动条 */
+.legend-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.legend-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.legend-list::-webkit-scrollbar-thumb {
+  background: var(--border-dark);
+  border-radius: 2px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  transition: background 0.15s;
+}
+
+.legend-item:hover {
+  background: rgba(196, 163, 90, 0.08);
+}
+
+.legend-color-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+.legend-faction-name {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legend-count {
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+/* ===== 信息面板 ===== */
+.info-panel {
+  position: absolute;
+  top: 12px;
+  right: 60px;
+  width: 220px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-gold);
+  border-radius: 6px;
+  z-index: 15;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  animation: panel-slide-in 0.25s ease-out;
+}
+
+@keyframes panel-slide-in {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.info-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.info-panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent-gold);
+  letter-spacing: 2px;
+}
+
+.info-panel-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.info-panel-close:hover {
+  color: var(--text-primary);
+  background: rgba(196, 163, 90, 0.15);
+}
+
+.info-panel-body {
+  padding: 10px 14px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.info-row + .info-row {
+  border-top: 1px solid rgba(74, 63, 47, 0.4);
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  letter-spacing: 1px;
+}
+
+.info-value {
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-faction-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.3);
+}

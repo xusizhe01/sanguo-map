@@ -1,0 +1,22 @@
+{
+  "name": "sanguo-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "三国势力地图可视化系统 — Monorepo",
+  "scripts": {
+    "dev": "concurrently \"pnpm --filter @sanguo-map/api dev\" \"pnpm --filter @sanguo-map/web dev\"",
+    "dev:api": "pnpm --filter @sanguo-map/api dev",
+    "dev:web": "pnpm --filter @sanguo-map/web dev",
+    "build": "pnpm --filter @sanguo-map/api build && pnpm --filter @sanguo-map/web build",
+    "prepare-data": "pnpm --filter @sanguo-map/api prepare-data",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "typescript": "^5.4.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
